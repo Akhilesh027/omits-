@@ -1,0 +1,235 @@
+[
+  {
+    "slug": "cars",
+    "name": "Cars",
+    "iconKey": "cars",
+    "listingType": "classified",
+    "displayOrder": 1,
+    "isActive": true,
+    "subcategories": [
+      { "name": "Hatchback", "slug": "hatchback", "displayOrder": 1, "isActive": true },
+      { "name": "Sedan", "slug": "sedan", "displayOrder": 2, "isActive": true },
+      { "name": "SUV", "slug": "suv", "displayOrder": 3, "isActive": true },
+      { "name": "Luxury Cars", "slug": "luxury-cars", "displayOrder": 4, "isActive": true },
+      { "name": "Electric Cars", "slug": "electric-cars", "displayOrder": 5, "isActive": true }
+    ],
+    "attributes": [],
+    "filters": []
+  },
+  {
+    "slug": "bikes",
+    "name": "Bikes",
+    "iconKey": "bikes",
+    "listingType": "classified",
+    "displayOrder": 2,
+    "isActive": true,
+    "subcategories": [
+      { "name": "Scooters", "slug": "scooters", "displayOrder": 1, "isActive": true },
+      { "name": "Sports Bikes", "slug": "sports-bikes", "displayOrder": 2, "isActive": true },
+      { "name": "Commuter Bikes", "slug": "commuter-bikes", "displayOrder": 3, "isActive": true },
+      { "name": "Royal Enfield", "slug": "royal-enfield", "displayOrder": 4, "isActive": true }
+    ],
+    "attributes": [],
+    "filters": []
+  },
+  {
+    "slug": "mobiles",
+    "name": "Mobiles",
+    "iconKey": "mobiles",
+    "listingType": "classified",
+    "displayOrder": 3,
+    "isActive": true,
+    "subcategories": [
+      { "name": "iPhone", "slug": "iphone", "displayOrder": 1, "isActive": true },
+      { "name": "Samsung", "slug": "samsung", "displayOrder": 2, "isActive": true },
+      { "name": "OnePlus", "slug": "oneplus", "displayOrder": 3, "isActive": true },
+      { "name": "Vivo", "slug": "vivo", "displayOrder": 4, "isActive": true },
+      { "name": "Oppo", "slug": "oppo", "displayOrder": 5, "isActive": true },
+      { "name": "Redmi", "slug": "redmi", "displayOrder": 6, "isActive": true }
+    ],
+    "attributes": [],
+    "filters": []
+  },
+  {
+    "slug": "electronics",
+    "name": "Electronics",
+    "iconKey": "electronics",
+    "listingType": "classified",
+    "displayOrder": 4,
+    "isActive": true,
+    "subcategories": [
+      { "name": "Laptops", "slug": "laptops", "displayOrder": 1, "isActive": true },
+      { "name": "TVs", "slug": "tvs", "displayOrder": 2, "isActive": true },
+      { "name": "Cameras", "slug": "cameras", "displayOrder": 3, "isActive": true },
+      { "name": "ACs", "slug": "acs", "displayOrder": 4, "isActive": true },
+      { "name": "Washing Machines", "slug": "washing-machines", "displayOrder": 5, "isActive": true }
+    ],
+    "attributes": [],
+    "filters": []
+  },
+  {
+    "slug": "furniture",
+    "name": "Furniture",
+    "iconKey": "furniture",
+    "listingType": "classified",
+    "displayOrder": 5,
+    "isActive": true,
+    "subcategories": [
+      { "name": "Sofas", "slug": "sofas", "displayOrder": 1, "isActive": true },
+      { "name": "Beds", "slug": "beds", "displayOrder": 2, "isActive": true },
+      { "name": "Dining Tables", "slug": "dining-tables", "displayOrder": 3, "isActive": true },
+      { "name": "Wardrobes", "slug": "wardrobes", "displayOrder": 4, "isActive": true },
+      { "name": "Office Furniture", "slug": "office-furniture", "displayOrder": 5, "isActive": true }
+    ],
+    "attributes": [],
+    "filters": []
+  },
+  {
+    "slug": "properties",
+    "name": "Properties",
+    "iconKey": "properties",
+    "listingType": "property",
+    "displayOrder": 6,
+    "isActive": true,
+    "subcategories": [
+      { "name": "Apartments", "slug": "apartments", "displayOrder": 1, "isActive": true },
+      { "name": "Villas", "slug": "villas", "displayOrder": 2, "isActive": true },
+      { "name": "Open Plots", "slug": "open-plots", "displayOrder": 3, "isActive": true },
+      { "name": "Commercial Spaces", "slug": "commercial-spaces", "displayOrder": 4, "isActive": true },
+      { "name": "Rentals", "slug": "rentals", "displayOrder": 5, "isActive": true }
+    ],
+    "attributes": [],
+    "filters": []
+  },
+  {
+    "slug": "jobs",
+    "name": "Jobs",
+    "iconKey": "jobs",
+    "listingType": "job",
+    "displayOrder": 7,
+    "isActive": true,
+    "subcategories": [
+      { "name": "Full Time", "slug": "full-time", "displayOrder": 1, "isActive": true },
+      { "name": "Part Time", "slug": "part-time", "displayOrder": 2, "isActive": true },
+      { "name": "Work From Home", "slug": "work-from-home", "displayOrder": 3, "isActive": true },
+      { "name": "Internships", "slug": "internships", "displayOrder": 4, "isActive": true }
+    ],
+    "attributes": [],
+    "filters": []
+  },
+  {
+    "slug": "services",
+    "name": "Services",
+    "iconKey": "services",
+    "listingType": "service",
+    "displayOrder": 8,
+    "isActive": true,
+    "subcategories": [
+      { "name": "Home Services", "slug": "home-services", "displayOrder": 1, "isActive": true },
+      { "name": "Repairs", "slug": "repairs", "displayOrder": 2, "isActive": true },
+      { "name": "Tutors", "slug": "tutors", "displayOrder": 3, "isActive": true },
+      { "name": "Beauty", "slug": "beauty", "displayOrder": 4, "isActive": true },
+      { "name": "Events", "slug": "events", "displayOrder": 5, "isActive": true },
+      { "name": "Packers & Movers", "slug": "packers-and-movers", "displayOrder": 6, "isActive": true }
+    ],
+    "attributes": [],
+    "filters": []
+  },
+  {
+    "slug": "fashion",
+    "name": "Fashion",
+    "iconKey": "fashion",
+    "listingType": "classified",
+    "displayOrder": 9,
+    "isActive": true,
+    "subcategories": [
+      { "name": "Men", "slug": "men", "displayOrder": 1, "isActive": true },
+      { "name": "Women", "slug": "women", "displayOrder": 2, "isActive": true },
+      { "name": "Kids", "slug": "kids", "displayOrder": 3, "isActive": true },
+      { "name": "Accessories", "slug": "accessories", "displayOrder": 4, "isActive": true }
+    ],
+    "attributes": [],
+    "filters": []
+  },
+  {
+    "slug": "pets",
+    "name": "Pets",
+    "iconKey": "pets",
+    "listingType": "classified",
+    "displayOrder": 10,
+    "isActive": true,
+    "subcategories": [
+      { "name": "Dogs", "slug": "dogs", "displayOrder": 1, "isActive": true },
+      { "name": "Cats", "slug": "cats", "displayOrder": 2, "isActive": true },
+      { "name": "Birds", "slug": "birds", "displayOrder": 3, "isActive": true },
+      { "name": "Fish", "slug": "fish", "displayOrder": 4, "isActive": true },
+      { "name": "Accessories", "slug": "accessories", "displayOrder": 5, "isActive": true }
+    ],
+    "attributes": [],
+    "filters": []
+  },
+  {
+    "slug": "books-sports",
+    "name": "Books & Sports",
+    "iconKey": "books-sports",
+    "listingType": "classified",
+    "displayOrder": 11,
+    "isActive": true,
+    "subcategories": [
+      { "name": "Books", "slug": "books", "displayOrder": 1, "isActive": true },
+      { "name": "Gym", "slug": "gym", "displayOrder": 2, "isActive": true },
+      { "name": "Cricket", "slug": "cricket", "displayOrder": 3, "isActive": true },
+      { "name": "Cycles", "slug": "cycles", "displayOrder": 4, "isActive": true }
+    ],
+    "attributes": [],
+    "filters": []
+  },
+  {
+    "slug": "commercial-vehicles",
+    "name": "Commercial Vehicles",
+    "iconKey": "commercial-vehicles",
+    "listingType": "classified",
+    "displayOrder": 12,
+    "isActive": true,
+    "subcategories": [
+      { "name": "Trucks", "slug": "trucks", "displayOrder": 1, "isActive": true },
+      { "name": "Tempos", "slug": "tempos", "displayOrder": 2, "isActive": true },
+      { "name": "Buses", "slug": "buses", "displayOrder": 3, "isActive": true },
+      { "name": "Tractors", "slug": "tractors", "displayOrder": 4, "isActive": true }
+    ],
+    "attributes": [],
+    "filters": []
+  },
+  {
+    "slug": "agriculture",
+    "name": "Agriculture",
+    "iconKey": "agriculture",
+    "listingType": "classified",
+    "displayOrder": 13,
+    "isActive": true,
+    "subcategories": [
+      { "name": "Tractors", "slug": "tractors", "displayOrder": 1, "isActive": true },
+      { "name": "Tools", "slug": "tools", "displayOrder": 2, "isActive": true },
+      { "name": "Seeds", "slug": "seeds", "displayOrder": 3, "isActive": true },
+      { "name": "Land", "slug": "land", "displayOrder": 4, "isActive": true }
+    ],
+    "attributes": [],
+    "filters": []
+  },
+  {
+    "slug": "home-appliances",
+    "name": "Home Appliances",
+    "iconKey": "home-appliances",
+    "listingType": "classified",
+    "displayOrder": 14,
+    "isActive": true,
+    "subcategories": [
+      { "name": "Refrigerators", "slug": "refrigerators", "displayOrder": 1, "isActive": true },
+      { "name": "Microwaves", "slug": "microwaves", "displayOrder": 2, "isActive": true },
+      { "name": "Mixers", "slug": "mixers", "displayOrder": 3, "isActive": true },
+      { "name": "Geysers", "slug": "geysers", "displayOrder": 4, "isActive": true }
+    ],
+    "attributes": [],
+    "filters": []
+  }
+]
