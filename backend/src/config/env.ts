@@ -17,6 +17,10 @@ const envSchema = z.object({
     .string()
     .transform((val) => val.toLowerCase() === "true")
     .default("false"),
+  JWT_SECRET: z.string().default("localkart_jwt_access_secret_key_1234!"),
+  JWT_EXPIRES_IN: z.string().default("15m"),
+  JWT_REFRESH_SECRET: z.string().default("localkart_jwt_refresh_secret_key_5678!"),
+  JWT_REFRESH_EXPIRES_IN: z.string().default("7d"),
 });
 
 const parsed = envSchema.safeParse(process.env);
