@@ -5,7 +5,10 @@ import { Category } from "./category.types.js";
 
 export const categoryController = {
   getActiveCategories: async (req: Request, res: Response): Promise<void> => {
-    const categories = await categoryService.getActiveCategories();
+    const showAll = req.query.all === "true";
+    const categories = showAll
+      ? await categoryService.getAllCategories()
+      : await categoryService.getActiveCategories();
     res.status(200).json(sendResponse("Categories retrieved successfully", categories));
   },
 

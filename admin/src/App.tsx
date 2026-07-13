@@ -18,10 +18,14 @@ import { AdList } from './admin/pages/advertisements/AdList';
 import { AuditLogs } from './admin/pages/audit/AuditLogs';
 import { SettingsPage } from './admin/pages/settings/SettingsPage';
 import { Unauthorized } from './admin/pages/unauthorized/Unauthorized';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+
+const queryClient = new QueryClient();
 
 const App: React.FC = () => {
   return (
-    <AdminAuthProvider>
+    <QueryClientProvider client={queryClient}>
+      <AdminAuthProvider>
       <BrowserRouter>
         <Routes>
           {/* Public Auth Routes */}
@@ -64,6 +68,7 @@ const App: React.FC = () => {
         </Routes>
       </BrowserRouter>
     </AdminAuthProvider>
+    </QueryClientProvider>
   );
 };
 

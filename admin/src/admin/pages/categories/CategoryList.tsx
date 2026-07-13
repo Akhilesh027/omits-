@@ -1,87 +1,85 @@
-import React, { useState, useEffect } from 'react';
-import { loadAdminData, saveAdminData } from '../../hooks/useAdminStorage';
+import React, { useState } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { categoryService } from '../../services/category.service.js';
+import type { Category } from '../../services/category.service.js';
 import AdminPageHeader from '../../components/AdminPageHeader';
 import { Plus, PlusCircle, X } from 'lucide-react';
 
-interface Category {
-  id: string;
-  name: string;
-  slug: string;
-  type: 'Classified' | 'Store' | 'Product' | 'Service';
-  parentCategory?: string;
-  homepageVisibility: boolean;
-  featured: boolean;
-}
-
-const CATEGORIES_KEY = 'lk_admin_categories';
-
-const mockCategories: Category[] = [
-  { id: 'CAT-01', name: 'Electronics', slug: 'electronics', type: 'Product', homepageVisibility: true, featured: true },
-  { id: 'CAT-02', name: 'Groceries', slug: 'groceries', type: 'Store', homepageVisibility: true, featured: true },
-  { id: 'CAT-03', name: 'Home & Kitchen', slug: 'home-kitchen', type: 'Product', homepageVisibility: true, featured: false },
-  { id: 'CAT-04', name: 'Fashion', slug: 'fashion', type: 'Classified', homepageVisibility: true, featured: true },
-  { id: 'CAT-05', name: 'Health & Pharmacy', slug: 'health-pharmacy', type: 'Store', homepageVisibility: false, featured: false },
-  { id: 'CAT-06', name: 'Sports & Outdoors', slug: 'sports-outdoors', type: 'Product', homepageVisibility: true, featured: false },
-];
-
 export const CategoryList: React.FC = () => {
-  const [categories, setCategories] = useState<Category[]>([]);
+  const queryClient = useQueryClient();
   const [showAddForm, setShowAddForm] = useState(false);
   
   // Form fields
   const [name, setName] = useState('');
-  const [type, setType] = useState<'Classified' | 'Store' | 'Product' | 'Service'>('Product');
-  const [homepageVisibility, setHomepageVisibility] = useState(true);
-  const [featured, setFeatured] = useState(false);
+  const [iconKey, setIconKey] = useState('');
+  const [listingType, setListingType] = useState<Category["listingType"]>('classified');
+  const [isActive, setIsActive] = useState(true);
 
-  const loadData = () => {
-    setCategories(loadAdminData<Category[]>(CATEGORIES_KEY, mockCategories));
-  };
+  // Queries
+  const { data: categories = [], isLoading, error } = useQuery<Category[]>({
+    queryKey: ['admin-categories'],
+    queryFn: categoryService.getCategories,
+  });
 
-  useEffect(() => {
-    loadData();
-  }, []);
+  // Mutations
+  const createMutation = useMutation({
+    mutationFn: categoryService.createCategory,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin-categories'] });
+      setName('');
+      setIconKey('');
+      setListingType('classified');
+      setIsActive(true);
+      setShowAddForm(false);
+    },
+    onError: (err: any) => {
+      alert(`Failed to create category: ${err.message || err}`);
+    },
+  });
+
+  const toggleMutation = useMutation({
+    mutationFn: ({ id, active }: { id: string; active: boolean }) =>
+      categoryService.toggleCategoryStatus(id, active),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['admin-categories'] });
+    },
+    onError: (err: any) => {
+      alert(`Failed to update category status: ${err.message || err}`);
+    },
+  });
 
   const handleAddCategory = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
 
-    const newCat: Category = {
-      id: `CAT-${String(categories.length + 1).padStart(2, '0')}`,
-      name: name.trim(),
-      slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
-      type,
-      homepageVisibility,
-      featured,
-    };
+    const slug = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    const finalIconKey = iconKey.trim() || slug;
 
-    const updated = [...categories, newCat];
-    saveAdminData(CATEGORIES_KEY, updated);
-    setCategories(updated);
-    
-    // Reset Form
-    setName('');
-    setShowAddForm(false);
+    createMutation.mutate({
+      name: name.trim(),
+      slug,
+      iconKey: finalIconKey,
+      listingType,
+      displayOrder: 10,
+      isActive,
+      subcategories: [],
+    });
   };
 
-  const handleToggleHomepage = (id: string) => {
-    const updated = categories.map((c) => 
-      c.id === id ? { ...c, homepageVisibility: !c.homepageVisibility } : c
-    );
-    saveAdminData(CATEGORIES_KEY, updated);
-    setCategories(updated);
+  const handleToggleHomepage = (id: string, currentStatus: boolean) => {
+    toggleMutation.mutate({ id, active: !currentStatus });
   };
 
   return (
     <div className="space-y-6 text-left animate-fade-in">
       <AdminPageHeader
         title="Marketplace Category Manager"
-        description="Configure taxonomy groups, toggle featured placements on the homepage, and upload 3D category mock logos."
+        description="Configure taxonomy groups, toggle visibility on the platform, and define listing types."
         breadcrumbs={[{ label: 'Marketplace' }, { label: 'Categories' }]}
         actions={
           <button
             onClick={() => setShowAddForm(!showAddForm)}
-            className="flex items-center gap-1.5 px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-sm font-semibold transition-all shadow-sm shadow-brand-500/20"
+            className="flex items-center gap-1.5 px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-sm font-semibold transition-all shadow-sm shadow-brand-500/20 cursor-pointer"
           >
             {showAddForm ? <X size={16} /> : <Plus size={16} />}
             {showAddForm ? 'Cancel' : 'Create Category'}
@@ -109,16 +107,27 @@ export const CategoryList: React.FC = () => {
             </div>
 
             <div className="space-y-1 text-left">
-              <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Category Type</label>
+              <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Icon Key (slug identifier)</label>
+              <input
+                type="text"
+                value={iconKey}
+                onChange={(e) => setIconKey(e.target.value)}
+                placeholder="e.g. fashion (defaults to slug)"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-850 outline-none focus:border-brand-500 focus:bg-white dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200 dark:focus:border-brand-500 transition-all"
+              />
+            </div>
+
+            <div className="space-y-1 text-left">
+              <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Listing Type</label>
               <select
-                value={type}
-                onChange={(e) => setType(e.target.value as any)}
+                value={listingType}
+                onChange={(e) => setListingType(e.target.value as any)}
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-850 outline-none focus:border-brand-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200"
               >
-                <option value="Product">Product Catalog Category</option>
-                <option value="Store">Store Directory Category</option>
-                <option value="Classified">Classified listing Category</option>
-                <option value="Service">Home Services Category</option>
+                <option value="classified">Classified Listing</option>
+                <option value="service">Home Services Category</option>
+                <option value="job">Job Placement Listing</option>
+                <option value="property">Real Estate / Property Listing</option>
               </select>
             </div>
 
@@ -126,30 +135,21 @@ export const CategoryList: React.FC = () => {
               <label className="flex items-center gap-2.5 text-sm font-semibold text-slate-700 dark:text-slate-350 cursor-pointer">
                 <input
                   type="checkbox"
-                  checked={homepageVisibility}
-                  onChange={(e) => setHomepageVisibility(e.target.checked)}
+                  checked={isActive}
+                  onChange={(e) => setIsActive(e.target.checked)}
                   className="rounded border-slate-300 text-brand-600 focus:ring-brand-500 w-4 h-4"
                 />
-                Show on Homepage
-              </label>
-
-              <label className="flex items-center gap-2.5 text-sm font-semibold text-slate-700 dark:text-slate-350 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={featured}
-                  onChange={(e) => setFeatured(e.target.checked)}
-                  className="rounded border-slate-300 text-brand-600 focus:ring-brand-500 w-4 h-4"
-                />
-                Mark Featured
+                Active (Public Visibility)
               </label>
             </div>
 
             <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
               <button
                 type="submit"
-                className="px-4.5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white rounded-xl text-xs font-semibold shadow-sm transition-all"
+                disabled={createMutation.isPending}
+                className="px-4.5 py-2.5 bg-brand-600 hover:bg-brand-500 disabled:bg-slate-350 text-white rounded-xl text-xs font-semibold shadow-sm transition-all cursor-pointer"
               >
-                Submit Category
+                {createMutation.isPending ? 'Submitting...' : 'Submit Category'}
               </button>
             </div>
           </form>
@@ -158,51 +158,55 @@ export const CategoryList: React.FC = () => {
 
       {/* Categories grid */}
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl card-shadow overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Category ID</th>
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Category Name</th>
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Slug</th>
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Type</th>
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Homepage visibility</th>
-                <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Featured</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/40">
-              {categories.map((c) => (
-                <tr key={c.id} className="hover:bg-slate-50/30 dark:hover:bg-slate-800/5">
-                  <td className="px-6 py-4 text-sm font-semibold text-slate-400">{c.id}</td>
-                  <td className="px-6 py-4 font-semibold text-slate-850 dark:text-slate-200 text-sm">
-                    {c.name}
-                  </td>
-                  <td className="px-6 py-4 text-xs font-mono text-slate-450">{c.slug}</td>
-                  <td className="px-6 py-4 text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">{c.type}</td>
-                  <td className="px-6 py-4">
-                    <button
-                      onClick={() => handleToggleHomepage(c.id)}
-                      className={`inline-flex items-center gap-1 px-3 py-1 rounded-xl text-xs font-bold border transition-all ${
-                        c.homepageVisibility
-                          ? 'bg-emerald-50 text-emerald-700 border-emerald-100 dark:bg-emerald-500/10 dark:text-emerald-400'
-                          : 'bg-slate-50 text-slate-450 border-slate-200 dark:bg-slate-850 dark:text-slate-500'
-                      }`}
-                    >
-                      {c.homepageVisibility ? 'Visible' : 'Hidden'}
-                    </button>
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-semibold ${
-                      c.featured ? 'bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-450' : 'bg-slate-100 text-slate-500'
-                    }`}>
-                      {c.featured ? 'Featured' : 'Standard'}
-                    </span>
-                  </td>
+        {isLoading ? (
+          <div className="p-12 text-center text-sm text-slate-550">Loading categories from MongoDB...</div>
+        ) : error ? (
+          <div className="p-12 text-center text-sm text-red-500">Failed to load categories: {(error as any).message || error}</div>
+        ) : categories.length === 0 ? (
+          <div className="p-12 text-center text-sm text-slate-550">No categories found in database.</div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
+                  <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-left">Category ID</th>
+                  <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-left">Category Name</th>
+                  <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-left">Slug</th>
+                  <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-left">Type</th>
+                  <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-left">Subcategories</th>
+                  <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-left">Status</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/40">
+                {categories.map((c) => (
+                  <tr key={c.id} className="hover:bg-slate-50/30 dark:hover:bg-slate-800/5">
+                    <td className="px-6 py-4 text-sm font-semibold text-slate-400">{c.id}</td>
+                    <td className="px-6 py-4 font-semibold text-slate-850 dark:text-slate-200 text-sm">
+                      {c.name}
+                    </td>
+                    <td className="px-6 py-4 text-xs font-mono text-slate-450">{c.slug}</td>
+                    <td className="px-6 py-4 text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">{c.listingType}</td>
+                    <td className="px-6 py-4 text-xs text-slate-500">
+                      {c.subcategories?.length || 0} subcategories
+                    </td>
+                    <td className="px-6 py-4">
+                      <button
+                        onClick={() => handleToggleHomepage(c.id, c.isActive)}
+                        className={`inline-flex items-center gap-1 px-3 py-1 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                          c.isActive
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-100 dark:bg-emerald-500/10 dark:text-emerald-400'
+                            : 'bg-slate-50 text-slate-450 border-slate-200 dark:bg-slate-850 dark:text-slate-500'
+                        }`}
+                      >
+                        {c.isActive ? 'Active' : 'Inactive'}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </div>
   );
