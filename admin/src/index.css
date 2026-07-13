@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+  
+  /* Modern HSL tailored LocalKart brand colors (Purple-violet range) */
+  --color-brand-50: hsl(263, 100%, 98%);
+  --color-brand-100: hsl(263, 95%, 96%);
+  --color-brand-200: hsl(263, 90%, 90%);
+  --color-brand-300: hsl(263, 85%, 83%);
+  --color-brand-400: hsl(263, 80%, 72%);
+  --color-brand-500: hsl(263, 75%, 60%);
+  --color-brand-600: hsl(263, 70%, 50%);
+  --color-brand-700: hsl(263, 70%, 42%);
+  --color-brand-800: hsl(263, 70%, 35%);
+  --color-brand-900: hsl(263, 65%, 28%);
+  --color-brand-950: hsl(263, 65%, 15%);
+}
+
+@layer base {
+  body {
+    @apply antialiased text-slate-800 bg-slate-50 font-sans selection:bg-brand-500 selection:text-white transition-colors duration-200;
+  }
+
+  body.dark {
+    @apply text-slate-200 bg-slate-950;
+  }
+}
+
+/* Custom Utilities for Premium Aesthetics */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card-shadow {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 8px -1px rgba(0, 0, 0, 0.02);
+}
+
+.dark .card-shadow {
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3), 0 2px 8px -1px rgba(0, 0, 0, 0.2);
+}
+
+/* Premium Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 rounded-full hover:bg-slate-400 transition-colors;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded-full hover:bg-slate-700 transition-colors;
+}
+
+/* Page transitions / Fade In classes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Map out active routing styles */
+.nav-link-active {
+  @apply bg-brand-50 text-brand-600 dark:bg-brand-950/50 dark:text-brand-400 font-semibold border-r-4 border-brand-500;
+}
